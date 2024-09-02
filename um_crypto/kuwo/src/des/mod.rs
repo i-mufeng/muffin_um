@@ -4,9 +4,9 @@ use base64::engine::{DecodePaddingMode, GeneralPurpose as Base64Engine, GeneralP
 use base64::prelude::*;
 
 mod constants;
-mod des_impl;
+mod core;
 mod helper;
-pub use des_impl::{KuwoDes, Mode};
+use core::{KuwoDes, Mode};
 
 /// Don't add padding when encoding, and require no padding when decoding.
 const B64: Base64Engine = Base64Engine::new(
@@ -38,12 +38,17 @@ pub fn encrypt_ksing<T: AsRef<[u8]>>(data: T, key: &[u8; 8]) -> Result<String> {
     Ok(B64.encode(data))
 }
 
+pub fn decode_ekey<T: AsRef<[u8]>>(data: &str, key: &[u8; 8]) -> Result<String> {
+    let decoded = decrypt_ksing(data, key)?;
+    Ok(decoded[16..].to_string())
+}
+
 #[cfg(test)]
 mod test {
     use super::*;
 
     #[test]
-    fn test_decode() {
+    fn test_ksing_decode() {
         let expected = "hello world";
         let decoded =
             decrypt_ksing("tx5ct5ilzeLs7pN1C4RI6w==", b"12345678").expect("decrypt failed");

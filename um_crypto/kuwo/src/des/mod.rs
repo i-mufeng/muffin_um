@@ -38,7 +38,7 @@ pub fn encrypt_ksing<T: AsRef<[u8]>>(data: T, key: &[u8; 8]) -> Result<String> {
     Ok(B64.encode(data))
 }
 
-pub fn decode_ekey<T: AsRef<[u8]>>(data: &str, key: &[u8; 8]) -> Result<String> {
+pub fn decode_ekey(data: &str, key: &[u8; 8]) -> Result<String> {
     let decoded = decrypt_ksing(data, key)?;
     Ok(decoded[16..].to_string())
 }

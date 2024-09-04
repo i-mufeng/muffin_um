@@ -1,9 +1,9 @@
-pub fn get_segment_key(id: u64, seed: u8, hash: f64) -> usize {
+pub fn get_segment_key(id: u64, seed: u8, hash: f64) -> u32 {
     match seed {
         0 => 0,
         seed => {
             let result = hash / ((id + 1).wrapping_mul(seed.into()) as f64) * 100.0;
-            result as usize
+            result as u32
         }
     }
 }

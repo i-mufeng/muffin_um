@@ -1,3 +1,7 @@
 [workspace]
 resolver = "2"
 members = ["um_crypto/*", "um_wasm"]
+
+[profile.release.package.um_wasm]
+# Tell `rustc` to optimize for small code size.
+opt-level = "s"

@@ -168,12 +168,23 @@ dependencies = [
  "anyhow",
  "console_error_panic_hook",
  "umc_kuwo",
+ "umc_qmc",
  "wasm-bindgen",
  "wasm-bindgen-test",
 ]
 
 [[package]]
 name = "umc_kuwo"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "base64",
+ "itertools",
+ "thiserror",
+]
+
+[[package]]
+name = "umc_qmc"
 version = "0.1.0"
 dependencies = [
  "anyhow",

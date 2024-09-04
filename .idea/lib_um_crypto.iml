@@ -6,6 +6,7 @@
       <sourceFolder url="file://$MODULE_DIR$/um_wasm/tests" isTestSource="true" />
       <sourceFolder url="file://$MODULE_DIR$/um_crypto/kuwo/src" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/um_crypto/qmc/src" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/um_cli/src" isTestSource="false" />
       <excludeFolder url="file://$MODULE_DIR$/target" />
     </content>
     <orderEntry type="inheritedJdk" />

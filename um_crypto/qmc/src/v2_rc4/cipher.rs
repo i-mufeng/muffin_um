@@ -27,16 +27,16 @@ impl QMC2RC4 {
         }
     }
 
-    fn transform_first_segment(&mut self, offset: usize, dst: &mut [u8]) {
+    fn process_first_segment(&self, data: &mut [u8], offset: usize) {
         let n = self.key.len();
 
-        for (value, offset) in dst.iter_mut().zip(offset..) {
+        for (datum, offset) in data.iter_mut().zip(offset..) {
             let idx = get_segment_key(offset as u64, self.key[offset % n], self.hash) as usize;
-            *value ^= self.key[idx % n];
+            *datum ^= self.key[idx % n];
         }
     }
 
-    fn transform_other_segment(&mut self, offset: usize, data: &mut [u8]) {
+    fn process_other_segment(&self, data: &mut [u8], offset: usize) {
         let n = self.key.len();
 
         let id = offset / OTHER_SEGMENT_SIZE;
@@ -52,14 +52,17 @@ impl QMC2RC4 {
         }
     }
 
-    pub fn transform(&mut self, start_offset: usize, data: &mut [u8]) {
-        let mut offset = start_offset;
-        let mut buffer = data;
+    pub fn decrypt<T>(&self, data: &mut T, offset: usize)
+    where
+        T: AsMut<[u8]> + ?Sized,
+    {
+        let mut offset = offset;
+        let mut buffer = data.as_mut();
         if offset < FIRST_SEGMENT_SIZE {
             let n = min(FIRST_SEGMENT_SIZE - offset, buffer.len());
             let (block, rest) = buffer.split_at_mut(n);
             buffer = rest;
-            self.transform_first_segment(offset, block);
+            self.process_first_segment(block, offset);
             offset += n;
         }
 
@@ -69,7 +72,7 @@ impl QMC2RC4 {
                 let n = min(OTHER_SEGMENT_SIZE - excess, buffer.len());
                 let (block, rest) = buffer.split_at_mut(n);
                 buffer = rest;
-                self.transform_other_segment(offset, block);
+                self.process_other_segment(block, offset);
                 offset += n;
             }
         };
@@ -78,7 +81,7 @@ impl QMC2RC4 {
             let n = min(OTHER_SEGMENT_SIZE, buffer.len());
             let (block, rest) = buffer.split_at_mut(n);
             buffer = rest;
-            self.transform_other_segment(offset, block);
+            self.process_other_segment(block, offset);
             offset += n;
         }
     }
@@ -118,8 +121,8 @@ mod tests {
             .take(512)
             .collect::<Vec<u8>>();
 
-        let mut cipher = QMC2RC4::new(&key);
-        cipher.transform(0, &mut data);
+        let cipher = QMC2RC4::new(&key);
+        cipher.decrypt(&mut data, 0);
         assert_eq!(data, [0u8; 256]);
     }
 }

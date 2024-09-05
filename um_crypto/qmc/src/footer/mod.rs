@@ -12,6 +12,8 @@ use crate::footer::{
 use anyhow::Result;
 use thiserror::Error;
 
+pub const INITIAL_DETECTION_LEN: usize = 1024;
+
 #[derive(Error, Debug)]
 pub enum FooterParseError {
     #[error("Footer: Buffer too small, require at least {0} bytes")]

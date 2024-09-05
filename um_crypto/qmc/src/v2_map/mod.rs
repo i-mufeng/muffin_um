@@ -14,7 +14,10 @@ impl QMC2Map {
         Ok(Self { key })
     }
 
-    pub fn decrypt<T: AsMut<[u8]>>(&self, data: &mut T, offset: usize) {
+    pub fn decrypt<T>(&self, data: &mut T, offset: usize)
+    where
+        T: AsMut<[u8]> + ?Sized,
+    {
         for (i, datum) in data.as_mut().iter_mut().enumerate() {
             *datum = qmc1_transform(&self.key, *datum, offset + i);
         }

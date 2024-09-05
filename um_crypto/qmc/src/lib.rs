@@ -1,5 +1,6 @@
 use thiserror::Error;
 
+pub mod footer;
 pub mod v1;
 pub mod v2_map;
 pub mod v2_rc4;

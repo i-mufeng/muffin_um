@@ -22,7 +22,7 @@ pub struct Cli {
     /// Preferred buffer size when reading file, in bytes.
     /// Default to 4MiB.
     #[clap(long, short = 'B', default_value_t=4*1024*1024)]
-    buffer_size: usize
+    buffer_size: usize,
 }
 
 fn run_command(cli: &Cli) -> Result<i32> {

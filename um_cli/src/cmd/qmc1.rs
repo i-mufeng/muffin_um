@@ -1,9 +1,9 @@
+use crate::Cli;
 use anyhow::Result;
 use clap::Args;
 use std::fs::File;
 use std::io::{Read, Write};
 use std::path::PathBuf;
-use crate::Cli;
 
 /// Decrypt a QMCv1 file
 #[derive(Args)]

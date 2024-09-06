@@ -7,7 +7,7 @@ const FIRST_SEGMENT_SIZE: usize = 0x0080;
 const OTHER_SEGMENT_SIZE: usize = 0x1400;
 const RC4_STREAM_CACHE_SIZE: usize = OTHER_SEGMENT_SIZE + 512;
 
-#[derive(Debug, Clone)]
+#[derive(Debug, PartialEq, Clone)]
 pub struct QMC2RC4 {
     hash: f64,
     key: Box<[u8]>,

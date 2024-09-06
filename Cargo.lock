@@ -374,8 +374,10 @@ name = "umc_kuwo"
 version = "0.1.0"
 dependencies = [
  "anyhow",
+ "byteorder",
  "itertools",
  "thiserror",
+ "umc_qmc",
  "umc_utils",
 ]
 

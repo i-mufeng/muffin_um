@@ -5,6 +5,8 @@ edition = "2021"
 
 [dependencies]
 anyhow = "1.0.86"
+byteorder = "1.5.0"
 itertools = "0.13.0"
 thiserror = "1.0.63"
+umc_qmc = { path = "../qmc" }
 umc_utils = { path = "../utils" }

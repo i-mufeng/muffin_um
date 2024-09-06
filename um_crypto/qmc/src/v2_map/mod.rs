@@ -4,6 +4,7 @@ use crate::v1::cipher::{qmc1_transform, V1_KEY_SIZE};
 use crate::v2_map::key::key_compress;
 use anyhow::Result;
 
+#[derive(Debug, PartialEq, Clone)]
 pub struct QMC2Map {
     key: [u8; V1_KEY_SIZE],
 }

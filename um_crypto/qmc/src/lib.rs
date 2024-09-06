@@ -15,6 +15,7 @@ pub enum QmcCryptoError {
     QMCV2MapKeyEmpty,
 }
 
+#[derive(Debug, PartialEq, Clone)]
 pub enum QMCv2Cipher {
     MapL(QMC2Map),
     RC4(QMC2RC4),

@@ -10,7 +10,7 @@ pub struct QTagMetadata {
 }
 
 impl MetadataParser for QTagMetadata {
-    fn from_byte_slice(buffer: &[u8]) -> anyhow::Result<Option<Metadata>> {
+    fn from_byte_slice(buffer: &[u8]) -> Result<Option<Metadata>, FooterParseError> {
         if buffer.len() < 8 {
             Err(FooterParseError::BufferTooSmall(8))?;
         }
@@ -39,7 +39,9 @@ impl MetadataParser for QTagMetadata {
                     ekey: Some(ekey.into()),
                     size: actual_payload_len + 8,
                     data: Data::AndroidQTag(QTagMetadata {
-                        resource_id: resource_id.parse()?,
+                        resource_id: resource_id.parse().map_err(|_| {
+                            FooterParseError::StringToIntError(resource_id.to_string())
+                        })?,
                     }),
                 }));
             }

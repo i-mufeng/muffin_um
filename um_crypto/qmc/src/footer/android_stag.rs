@@ -6,13 +6,13 @@ use itertools::Itertools;
 pub struct STagMetadata {
     /// Resource identifier (aka. `file.media_mid`).
     pub media_mid: String,
-    
+
     /// Resource id (numeric)
     pub resource_id: u64,
 }
 
 impl MetadataParser for STagMetadata {
-    fn from_byte_slice(buffer: &[u8]) -> anyhow::Result<Option<Metadata>> {
+    fn from_byte_slice(buffer: &[u8]) -> Result<Option<Metadata>, FooterParseError> {
         if buffer.len() < 8 {
             Err(FooterParseError::BufferTooSmall(8))?;
         }
@@ -37,7 +37,9 @@ impl MetadataParser for STagMetadata {
                     ekey: None,
                     size: actual_payload_len + 8,
                     data: Data::AndroidSTag(STagMetadata {
-                        resource_id: id.parse()?,
+                        resource_id: id
+                            .parse()
+                            .map_err(|_| FooterParseError::StringToIntError(id.to_string()))?,
                         media_mid: media_mid.to_string(),
                     }),
                 }));

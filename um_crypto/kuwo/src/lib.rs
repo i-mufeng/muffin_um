@@ -36,6 +36,18 @@ pub enum Cipher {
     V2(CipherV2),
 }
 
+impl Cipher {
+    pub fn decrypt<T>(&self, data: &mut T, offset: usize)
+    where
+        T: AsMut<[u8]> + ?Sized,
+    {
+        match self {
+            Cipher::V1(cipher) => cipher.decrypt(data, offset),
+            Cipher::V2(cipher) => cipher.decrypt(data, offset),
+        }
+    }
+}
+
 pub struct Header {
     pub magic: [u8; 0x10],
 

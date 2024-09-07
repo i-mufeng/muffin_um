@@ -9,7 +9,6 @@ use crate::footer::{
     android_qtag::QTagMetadata, android_stag::STagMetadata, pc_v1_legacy::PcV1Legacy,
     pc_v2_musicex::PcV2MusicEx,
 };
-use anyhow::Result;
 use thiserror::Error;
 
 pub const INITIAL_DETECTION_LEN: usize = 1024;
@@ -27,6 +26,8 @@ pub enum FooterParseError {
     PCv2InvalidVersion(u32),
     #[error("PCv2/MusicEx: Invalid `MusicEx` size: {0}")]
     PCv2MusicExUnsupportedPayloadSize(usize),
+    #[error("PCv2/MusicEx: Invalid `MusicEx` data: {0}")]
+    PCv2MusicExInvalidError(anyhow::Error),
 
     #[error("Android/STag: Invalid ID field: {0}")]
     STagInvalidId(String),
@@ -41,6 +42,9 @@ pub enum FooterParseError {
     QTagInvalidVersion(String),
     #[error("Android/QTag: Invalid EKey field: {0}")]
     QTagInvalidEKey(String),
+
+    #[error("Parse: Failed to parse string '{0}' as integer")]
+    StringToIntError(String),
 }
 
 /// Footer type
@@ -71,10 +75,10 @@ pub struct Metadata {
 }
 
 pub trait MetadataParser {
-    fn from_byte_slice(buffer: &[u8]) -> Result<Option<Metadata>>;
+    fn from_byte_slice(buffer: &[u8]) -> Result<Option<Metadata>, FooterParseError>;
 }
 
-pub fn from_byte_slice(buffer: &[u8]) -> Result<Option<Metadata>> {
+pub fn from_byte_slice(buffer: &[u8]) -> Result<Option<Metadata>, FooterParseError> {
     if let Some(metadata) = STagMetadata::from_byte_slice(buffer)? {
         return Ok(Some(metadata));
     }

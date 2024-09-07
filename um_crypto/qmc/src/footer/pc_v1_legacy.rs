@@ -8,7 +8,7 @@ pub const MAX_ALLOWED_EKEY_LEN: usize = 0x500;
 pub struct PcV1Legacy;
 
 impl MetadataParser for PcV1Legacy {
-    fn from_byte_slice(buffer: &[u8]) -> anyhow::Result<Option<Metadata>> {
+    fn from_byte_slice(buffer: &[u8]) -> Result<Option<Metadata>, FooterParseError> {
         if buffer.len() < 8 {
             Err(FooterParseError::BufferTooSmall(8))?;
         }

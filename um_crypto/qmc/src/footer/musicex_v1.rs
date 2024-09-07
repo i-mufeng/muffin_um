@@ -1,8 +1,8 @@
-use std::io::{Cursor, Read};
-use byteorder::{ByteOrder,ReadBytesExt, LE};
-use crate::footer::{Data, FooterParseError, Metadata};
 use crate::footer::pc_v2_musicex::PcV2MusicEx;
 use crate::footer::utils::from_ascii_utf16;
+use crate::footer::{Data, FooterParseError, Metadata};
+use byteorder::{ByteOrder, ReadBytesExt, LE};
+use std::io::{Cursor, Read};
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct MusicExV1 {
@@ -52,7 +52,7 @@ impl MusicExV1 {
     }
 }
 
-pub fn parse_v1(footer: &[u8]) -> anyhow::Result<Option<Metadata>> {
+pub fn parse_v1(footer: &[u8]) -> Result<Option<Metadata>, FooterParseError> {
     let (payload, payload_len) = footer.split_at(footer.len() - 4);
     let payload_len = LE::read_u32(&payload_len) as usize;
     if payload_len != 0xC0 {
@@ -60,9 +60,10 @@ pub fn parse_v1(footer: &[u8]) -> anyhow::Result<Option<Metadata>> {
             payload_len,
         ))?;
     }
-    
+
     let payload = &payload[payload.len() - (payload_len - 0x10)..];
-    let payload = MusicExV1::from_bytes(payload)?;
+    let payload =
+        MusicExV1::from_bytes(payload).map_err(FooterParseError::PCv2MusicExInvalidError)?;
     let mid = from_ascii_utf16(&payload.mid);
     let media_filename = from_ascii_utf16(&payload.media_filename);
 

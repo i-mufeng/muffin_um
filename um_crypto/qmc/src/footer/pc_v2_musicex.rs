@@ -1,5 +1,4 @@
 use crate::footer::{musicex_v1, FooterParseError, Metadata, MetadataParser};
-use anyhow::Result;
 use byteorder::{ByteOrder, LE};
 
 #[derive(Debug, Clone, PartialEq)]
@@ -12,7 +11,7 @@ pub struct PcV2MusicEx {
 }
 
 impl MetadataParser for PcV2MusicEx {
-    fn from_byte_slice(payload: &[u8]) -> Result<Option<Metadata>> {
+    fn from_byte_slice(payload: &[u8]) -> Result<Option<Metadata>, FooterParseError> {
         if payload.len() < 16 {
             Err(FooterParseError::BufferTooSmall(16))?;
         }

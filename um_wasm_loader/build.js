@@ -92,6 +92,9 @@ async function main() {
   // Ask rollup to build bundles.
   await run(['pnpm', 'build:bundle']);
   await run(['pnpm', 'exec', 'prettier', '--ignore-path', '', '-w', 'dist/loader.d.ts']);
+  await replaceFileByRegex(path.join(wasmDistDir, 'loader.mjs'), [
+    ['fetch(filepath)', 'fetch(new URL(filepath, import.meta.url))'],
+  ]);
 }
 
 main()

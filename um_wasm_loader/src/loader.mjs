@@ -8,14 +8,15 @@ function loader() {
     initSync({ module: umWasm() });
     return Promise.resolve(true);
   } else {
-    /** @type {Promise<Buffer>|undefined} */
-    let wasm = undefined;
-    if (typeof document === 'undefined') {
-      // node
-      wasm = import('node:f' + 's/promises').then((fs) =>
-        fs.readFile(new URL('../pkg/um_wasm_bg.wasm', import.meta.url)),
-      );
-    }
+    const url = new URL('um_wasm_bg.wasm', import.meta.url);
+    const wasm =
+      url.protocol === 'file:'
+        ? import('node:f' + 's/promises')
+            .then((fs) => fs.readFile(url))
+            .catch((err) => {
+              console.log('read wasm failed', err);
+            })
+        : undefined;
     return __wbg_init({ module_or_path: wasm }).then(() => true);
   }
 }

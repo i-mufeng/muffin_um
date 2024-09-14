@@ -1,5 +1,7 @@
 use base64::engine::{DecodePaddingMode, GeneralPurpose as Base64Engine, GeneralPurposeConfig};
-use base64::{alphabet, DecodeError, Engine};
+use base64::{alphabet, Engine};
+
+pub use base64::DecodeError;
 
 /// Don't add padding when encoding, and require no padding when decoding.
 pub const ENGINE: Base64Engine = Base64Engine::new(

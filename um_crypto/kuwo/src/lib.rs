@@ -1,15 +1,14 @@
+use crate::kwm_v1::CipherV1;
 use anyhow::Result;
 use byteorder::{ReadBytesExt, LE};
 use std::io::{Cursor, Read};
+use thiserror::Error;
+use umc_qmc::QMCv2Cipher;
 
 pub mod des;
 
 pub mod kwm_v1;
 pub use umc_qmc::QMCv2Cipher as CipherV2;
-
-use crate::kwm_v1::CipherV1;
-use thiserror::Error;
-use umc_qmc::QMCv2Cipher;
 
 /// Commonly used secret key for Kuwo services.
 pub const SECRET_KEY: [u8; 8] = *b"ylzsxkwm";

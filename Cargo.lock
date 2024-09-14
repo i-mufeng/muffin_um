@@ -434,6 +434,7 @@ dependencies = [
  "anyhow",
  "clap",
  "umc_kuwo",
+ "umc_ncm",
  "umc_qmc",
  "umc_utils",
 ]

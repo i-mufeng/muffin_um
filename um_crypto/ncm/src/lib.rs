@@ -11,6 +11,11 @@ pub enum NetEaseCryptoError {
     #[error("Header need at least {0} more bytes")]
     HeaderTooSmall(usize),
 
+    #[error("File I/O Error: {0}")]
+    FileIOError(std::io::Error),
+    #[error("File I/O Error: Read 0 bytes")]
+    FileIOErrorReadZero,
+
     #[error("Not a NCM file")]
     NotNCMFile,
     #[error("Invalid NCM checksum. Expected {expected:08x}, actual: {expected:08x}")]

@@ -34,4 +34,6 @@ pub enum NetEaseCryptoError {
     MetadataDecryptError(UnpadError),
     #[error("Metadata: Decode metadata failed: {0}")]
     MetadataDecodeError(base64::DecodeError),
+    #[error("Metadata: Invalid prefix on final json: {0}")]
+    MetadataInvalidJsonPrefix(String),
 }

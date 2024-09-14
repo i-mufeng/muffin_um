@@ -1,6 +1,6 @@
 {
   "name": "@um/crypto",
-  "version": "0.0.0-alpha.1",
+  "version": "0.0.0-alpha.2",
   "description": "Project Unlock Music: 加解密支持库",
   "scripts": {
     "build": "node build.js",

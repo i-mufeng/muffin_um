@@ -55,7 +55,7 @@ impl NCMFile {
     {
         let header = header.as_ref();
         if header.len() < 14 {
-            Err(Error::HeaderTooSmall(14 - header.len()))?;
+            Err(Error::HeaderTooSmall(14))?;
         }
         if !header.starts_with(b"CTENFDAM") {
             Err(Error::NotNCMFile)?;

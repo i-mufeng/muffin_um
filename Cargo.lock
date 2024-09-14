@@ -447,6 +447,7 @@ dependencies = [
  "console_error_panic_hook",
  "getrandom",
  "umc_kuwo",
+ "umc_ncm",
  "umc_qmc",
  "wasm-bindgen",
  "wasm-bindgen-test",

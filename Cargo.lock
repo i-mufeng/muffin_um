@@ -428,6 +428,14 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "42ff0bf0c66b8238c6f3b578df37d0b7848e55df8577b3f74f92a69acceeb825"
 
 [[package]]
+name = "um_audio"
+version = "0.1.0"
+dependencies = [
+ "byteorder",
+ "thiserror",
+]
+
+[[package]]
 name = "um_cli"
 version = "0.1.0"
 dependencies = [
@@ -446,6 +454,7 @@ dependencies = [
  "anyhow",
  "console_error_panic_hook",
  "getrandom",
+ "um_audio",
  "umc_kuwo",
  "umc_ncm",
  "umc_qmc",

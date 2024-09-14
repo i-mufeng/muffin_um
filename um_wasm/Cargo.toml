@@ -26,6 +26,7 @@ console_error_panic_hook = { version = "0.1.7", optional = true }
 umc_kuwo = { path = "../um_crypto/kuwo" }
 umc_ncm = { path = "../um_crypto/ncm" }
 umc_qmc = { path = "../um_crypto/qmc" }
+um_audio = { path = "../um_audio" }
 
 [dev-dependencies]
 wasm-bindgen-test = "0.3.34"

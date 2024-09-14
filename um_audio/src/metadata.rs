@@ -67,7 +67,7 @@ fn get_ape_v2_size(buffer: &[u8], offset: usize) -> Result<usize, AudioError> {
 
 pub fn get_header_metadata_size(buffer: &[u8], offset: usize) -> Result<usize, AudioError> {
     let len = get_id3_header_size(buffer, offset)?;
-    if len == 0 {
+    if len != 0 {
         Ok(len)
     } else {
         get_ape_v2_size(buffer, offset)

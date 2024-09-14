@@ -5,7 +5,12 @@ import { dts } from 'rollup-plugin-dts';
 
 function makePlugins({ sync }) {
   const plugins = [];
-  plugins.push(wasm({ sync: sync ? ['pkg/um_wasm_bg.wasm'] : [] }));
+  plugins.push(
+    wasm({
+      sync: sync ? ['pkg/um_wasm_bg.wasm'] : [],
+      fileName: 'um_wasm_bg.wasm',
+    }),
+  );
   plugins.push(
     replace({
       preventAssignment: true,

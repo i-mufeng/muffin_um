@@ -14,6 +14,12 @@ pub enum KugouError {
 
     #[error("Unsupported cipher version: {0}")]
     UnsupportedCipherVersion(u32),
+
+    #[error("Not KGM File (magic mismatch)")]
+    NotKGMFile,
+
+    #[error("Unsupported cipher (self-test failed)")]
+    SelfTestFailed,
 }
 
 pub trait Decipher {

@@ -15,9 +15,8 @@ impl DecipherV2 {
 
 impl Decipher for DecipherV2 {
     fn decrypt(&self, buffer: &mut [u8], offset: usize) {
-        let key_stream = self.key.iter().cycle().skip(offset % self.key.len());
-        for (datum, &k) in buffer.iter_mut().zip(key_stream) {
-            *datum ^= k;
+        for (datum, offset) in buffer.iter_mut().zip(offset..) {
+            *datum ^= self.key[offset % self.key.len()];
         }
     }
 }

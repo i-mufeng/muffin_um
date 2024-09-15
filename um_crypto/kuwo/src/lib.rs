@@ -105,7 +105,7 @@ impl Header {
         })
     }
 
-    pub fn get_cipher<T>(&self, ekey: Option<T>) -> Result<Cipher>
+    pub fn get_decipher<T>(&self, ekey: Option<T>) -> Result<Cipher>
     where
         T: AsRef<[u8]>,
     {

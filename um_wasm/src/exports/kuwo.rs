@@ -25,9 +25,9 @@ impl JsKuwoHeader {
     }
 
     /// Create an instance of cipher (decipher) for decryption
-    #[wasm_bindgen(js_name=makeCipher)]
-    pub fn make_cipher(&self, ekey: Option<String>) -> Result<JsCipher, JsError> {
-        let cipher = self.0.get_cipher(ekey).map_err(map_js_error)?;
+    #[wasm_bindgen(js_name=makeDecipher)]
+    pub fn make_decipher(&self, ekey: Option<String>) -> Result<JsCipher, JsError> {
+        let cipher = self.0.get_decipher(ekey).map_err(map_js_error)?;
         Ok(JsCipher(cipher))
     }
 }

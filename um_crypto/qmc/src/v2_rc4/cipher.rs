@@ -17,13 +17,13 @@ pub struct QMC2RC4 {
 impl QMC2RC4 {
     pub fn new(key: &[u8]) -> Self {
         let mut rc4 = RC4::new(key);
-        let mut key_stream = [0u8; RC4_STREAM_CACHE_SIZE];
-        rc4.derive(&mut key_stream);
+        let mut key_stream = Box::new([0u8; RC4_STREAM_CACHE_SIZE]);
+        rc4.derive(&mut key_stream[..]);
 
         Self {
             hash: hash(key),
             key: key.into(),
-            key_stream: key_stream.into(),
+            key_stream,
         }
     }
 

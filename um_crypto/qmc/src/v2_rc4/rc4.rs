@@ -42,8 +42,11 @@ impl RC4 {
         self.state[index]
     }
 
-    pub fn derive(&mut self, buffer: &mut [u8]) {
-        for item in buffer.iter_mut() {
+    pub fn derive<T>(&mut self, buffer: &mut T)
+    where
+        T: AsMut<[u8]> + ?Sized,
+    {
+        for item in buffer.as_mut().iter_mut() {
             *item ^= self.generate();
         }
     }

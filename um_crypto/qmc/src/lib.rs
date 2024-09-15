@@ -29,7 +29,7 @@ impl QMCv2Cipher {
         let key = key.as_ref();
         let cipher = match key.len() {
             0 => Err(QmcCryptoError::QMCV2MapKeyEmpty)?,
-            ..=300 => QMCv2Cipher::MapL(QMC2Map::new(key)?),
+            1..=300 => QMCv2Cipher::MapL(QMC2Map::new(key)?),
             _ => QMCv2Cipher::RC4(QMC2RC4::new(key)),
         };
         Ok(cipher)

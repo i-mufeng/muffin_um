@@ -11,7 +11,7 @@ const RC4_STREAM_CACHE_SIZE: usize = OTHER_SEGMENT_SIZE + 512;
 pub struct QMC2RC4 {
     hash: f64,
     key: Box<[u8]>,
-    key_stream: [u8; RC4_STREAM_CACHE_SIZE],
+    key_stream: Box<[u8; RC4_STREAM_CACHE_SIZE]>,
 }
 
 impl QMC2RC4 {
@@ -23,7 +23,7 @@ impl QMC2RC4 {
         Self {
             hash: hash(key),
             key: key.into(),
-            key_stream,
+            key_stream: key_stream.into(),
         }
     }
 

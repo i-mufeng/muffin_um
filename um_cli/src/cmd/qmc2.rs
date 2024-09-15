@@ -30,7 +30,7 @@ pub struct ArgsQMCv2 {
     info_only: bool,
 }
 
-fn read_ekey(ekey: &str) -> Result<Box<[u8]>> {
+fn read_ekey(ekey: &str) -> Result<Vec<u8>> {
     let mut external_file = false;
     let mut decrypt_ekey = true;
 
@@ -54,7 +54,7 @@ fn read_ekey(ekey: &str) -> Result<Box<[u8]>> {
     let ekey = ekey.trim();
     let ekey = match decrypt_ekey {
         true => umc_qmc::ekey::decrypt(ekey)?,
-        false => base64::decode(ekey)?.into_boxed_slice(),
+        false => base64::decode(ekey)?,
     };
     Ok(ekey)
 }

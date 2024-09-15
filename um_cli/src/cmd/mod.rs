@@ -1,5 +1,6 @@
 use clap::Subcommand;
 
+pub mod kgm;
 pub mod ncm;
 pub mod qmc1;
 pub mod qmc2;
@@ -12,4 +13,6 @@ pub enum Commands {
     QMCv2(qmc2::ArgsQMCv2),
     #[command(name = "ncm")]
     NCM(ncm::ArgsNCM),
+    #[command(name = "kgm")]
+    KGM(kgm::ArgsKGM),
 }

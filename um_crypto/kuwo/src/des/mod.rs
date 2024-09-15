@@ -7,7 +7,7 @@ use core::{KuwoDes, Mode};
 use umc_utils::base64;
 
 /// Decrypt string content
-pub fn decrypt_ksing(data: &str, key: &[u8; 8]) -> Result<String> {
+pub fn decrypt_ksing<T: AsRef<[u8]>>(data: T, key: &[u8; 8]) -> Result<String> {
     let mut decoded = base64::decode(data)?;
 
     let des = KuwoDes::new(key, Mode::Decrypt);
@@ -30,7 +30,7 @@ pub fn encrypt_ksing<T: AsRef<[u8]>>(data: T, key: &[u8; 8]) -> Result<String> {
     Ok(base64::encode(data))
 }
 
-pub fn decode_ekey(data: &str, key: &[u8; 8]) -> Result<String> {
+pub fn decode_ekey<T: AsRef<[u8]>>(data: T, key: &[u8; 8]) -> Result<String> {
     let decoded = decrypt_ksing(data, key)?;
     Ok(decoded[16..].to_string())
 }

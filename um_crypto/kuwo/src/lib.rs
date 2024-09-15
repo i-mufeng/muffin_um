@@ -135,7 +135,7 @@ pub struct CipherBoDian(QMCv2Cipher);
 
 impl CipherBoDian {
     pub fn new<T: AsRef<[u8]>>(ekey: T) -> Result<Self> {
-        let ekey = des::decode_ekey(&ekey, &SECRET_KEY)?;
+        let ekey = des::decode_ekey(ekey, &SECRET_KEY)?;
         let cipher = CipherV2::new_from_ekey(ekey.as_str())?;
         Ok(Self(cipher))
     }

@@ -1,5 +1,5 @@
 use crate::header::Header;
-use crate::{Decipher, KugouError};
+use crate::KugouError;
 
 pub struct DecipherV2 {
     key: [u8; 4],
@@ -11,11 +11,9 @@ impl DecipherV2 {
         key.copy_from_slice(slot_key);
         Ok(Self { key })
     }
-}
 
-impl Decipher for DecipherV2 {
-    fn decrypt(&self, buffer: &mut [u8], offset: usize) {
-        for (datum, offset) in buffer.iter_mut().zip(offset..) {
+    pub fn decrypt<T: AsMut<[u8]> + ?Sized>(&self, buffer: &mut T, offset: usize) {
+        for (datum, offset) in buffer.as_mut().iter_mut().zip(offset..) {
             *datum ^= self.key[offset % self.key.len()];
         }
     }

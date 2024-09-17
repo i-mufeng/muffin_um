@@ -1,5 +1,6 @@
 use clap::Subcommand;
 
+pub mod joox;
 pub mod kgm;
 pub mod ncm;
 pub mod qmc1;
@@ -15,4 +16,6 @@ pub enum Commands {
     NCM(ncm::ArgsNCM),
     #[command(name = "kgm")]
     KGM(kgm::ArgsKGM),
+    #[command(name = "joox")]
+    JOOX(joox::ArgsJoox),
 }

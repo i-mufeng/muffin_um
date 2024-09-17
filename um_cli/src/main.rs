@@ -31,6 +31,7 @@ fn run_command(cli: &Cli) -> Result<i32> {
         Some(Commands::QMCv2(cmd)) => cmd.run(&cli),
         Some(Commands::NCM(cmd)) => cmd.run(&cli),
         Some(Commands::KGM(cmd)) => cmd.run(&cli),
+        Some(Commands::JOOX(cmd)) => cmd.run(&cli),
         None => {
             // https://github.com/clap-rs/clap/issues/3857#issuecomment-1161796261
             todo!("implement a sensible default command, similar to um/cli");

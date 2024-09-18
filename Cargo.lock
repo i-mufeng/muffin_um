@@ -544,6 +544,7 @@ dependencies = [
  "umc_kuwo",
  "umc_ncm",
  "umc_qmc",
+ "umc_xmly",
  "wasm-bindgen",
  "wasm-bindgen-test",
 ]

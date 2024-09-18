@@ -12,6 +12,7 @@
       <sourceFolder url="file://$MODULE_DIR$/um_audio/src" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/um_crypto/kgm/src" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/um_crypto/joox/src" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/um_crypto/xmly/src" isTestSource="false" />
       <excludeFolder url="file://$MODULE_DIR$/target" />
       <excludeFolder url="file://$MODULE_DIR$/um_wasm_loader/dist" />
       <excludeFolder url="file://$MODULE_DIR$/um_wasm_loader/pkg" />

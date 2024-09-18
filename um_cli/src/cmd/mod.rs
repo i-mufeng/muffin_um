@@ -5,6 +5,7 @@ pub mod kgm;
 pub mod ncm;
 pub mod qmc1;
 pub mod qmc2;
+pub mod xmly;
 
 #[derive(Subcommand)]
 pub enum Commands {
@@ -18,4 +19,6 @@ pub enum Commands {
     KGM(kgm::ArgsKGM),
     #[command(name = "joox")]
     JOOX(joox::ArgsJoox),
+    #[command(name = "xmly")]
+    XMLY(xmly::ArgsXimalaya),
 }

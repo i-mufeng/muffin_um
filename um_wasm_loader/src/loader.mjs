@@ -21,10 +21,6 @@ function loader() {
   }
 }
 
-/**
- * Get package version.
- * @returns {string}
- */
 export function getUmcVersion() {
   return process.env.UMC_VERSION;
 }

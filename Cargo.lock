@@ -528,6 +528,7 @@ dependencies = [
  "umc_ncm",
  "umc_qmc",
  "umc_utils",
+ "umc_xiami",
  "umc_xmly",
 ]
 
@@ -544,6 +545,7 @@ dependencies = [
  "umc_kuwo",
  "umc_ncm",
  "umc_qmc",
+ "umc_xiami",
  "umc_xmly",
  "wasm-bindgen",
  "wasm-bindgen-test",
@@ -621,6 +623,13 @@ dependencies = [
  "base64",
  "itertools",
  "md-5",
+]
+
+[[package]]
+name = "umc_xiami"
+version = "0.1.0"
+dependencies = [
+ "thiserror",
 ]
 
 [[package]]

@@ -5,6 +5,7 @@ pub mod kgm;
 pub mod ncm;
 pub mod qmc1;
 pub mod qmc2;
+mod qtfm;
 pub mod xiami;
 pub mod xmly;
 
@@ -24,4 +25,6 @@ pub enum Commands {
     XMLY(xmly::ArgsXimalaya),
     #[command(name = "xiami")]
     Xiami(xiami::ArgsXiami),
+    #[command(name = "qtfm")]
+    QTFM(qtfm::ArgsQingTingFM),
 }

@@ -229,6 +229,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "ctr"
+version = "0.9.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0369ee1ad671834580515889b80f2ea915f23b8be8d0daa4bbaf2ac5c7590835"
+dependencies = [
+ "cipher",
+]
+
+[[package]]
 name = "diff"
 version = "0.1.13"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -522,11 +531,13 @@ version = "0.1.0"
 dependencies = [
  "anyhow",
  "clap",
+ "hex",
  "umc_joox",
  "umc_kgm",
  "umc_kuwo",
  "umc_ncm",
  "umc_qmc",
+ "umc_qtfm",
  "umc_utils",
  "umc_xiami",
  "umc_xmly",
@@ -612,6 +623,18 @@ dependencies = [
  "itertools",
  "lazy_static",
  "tc_tea",
+ "thiserror",
+ "umc_utils",
+]
+
+[[package]]
+name = "umc_qtfm"
+version = "0.1.0"
+dependencies = [
+ "aes",
+ "byteorder",
+ "cbc",
+ "ctr",
  "thiserror",
  "umc_utils",
 ]

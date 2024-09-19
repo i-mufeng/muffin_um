@@ -5,7 +5,7 @@ pub mod kgm;
 pub mod ncm;
 pub mod qmc1;
 pub mod qmc2;
-mod qtfm;
+pub mod qtfm;
 pub mod xiami;
 pub mod xmly;
 

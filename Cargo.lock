@@ -535,6 +535,7 @@ dependencies = [
  "umc_joox",
  "umc_kgm",
  "umc_kuwo",
+ "umc_mg3d",
  "umc_ncm",
  "umc_qmc",
  "umc_qtfm",
@@ -597,6 +598,15 @@ dependencies = [
  "itertools",
  "thiserror",
  "umc_qmc",
+ "umc_utils",
+]
+
+[[package]]
+name = "umc_mg3d"
+version = "0.1.0"
+dependencies = [
+ "hex",
+ "thiserror",
  "umc_utils",
 ]
 

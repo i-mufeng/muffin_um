@@ -4,5 +4,6 @@ pub mod kgm;
 pub mod kuwo;
 pub mod ncm;
 pub mod qmc;
-mod xiami;
+pub mod qtfm;
+pub mod xiami;
 pub mod xmly;

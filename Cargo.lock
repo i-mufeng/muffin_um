@@ -556,6 +556,7 @@ dependencies = [
  "umc_kuwo",
  "umc_ncm",
  "umc_qmc",
+ "umc_qtfm",
  "umc_xiami",
  "umc_xmly",
  "wasm-bindgen",

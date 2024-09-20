@@ -2,6 +2,7 @@ pub mod audio;
 pub mod joox;
 pub mod kgm;
 pub mod kuwo;
+pub mod mg3d;
 pub mod ncm;
 pub mod qmc;
 pub mod qtfm;

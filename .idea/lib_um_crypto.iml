@@ -16,6 +16,7 @@
       <sourceFolder url="file://$MODULE_DIR$/um_crypto/xiami/src" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/um_crypto/qtfm/src" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/um_crypto/mg3d/src" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/um_crypto/qrc/src" isTestSource="false" />
       <excludeFolder url="file://$MODULE_DIR$/target" />
       <excludeFolder url="file://$MODULE_DIR$/um_wasm_loader/dist" />
       <excludeFolder url="file://$MODULE_DIR$/um_wasm_loader/pkg" />

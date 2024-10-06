@@ -5,5 +5,5 @@ edition = "2021"
 
 [dependencies]
 hex = "0.4.3"
-thiserror = "1.0.63"
+thiserror = "1.0.64"
 umc_utils = { path = "../utils" }

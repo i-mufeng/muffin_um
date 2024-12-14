@@ -1,10 +1,10 @@
 [package]
 name = "umc_kgm"
-version = "0.1.0"
+version = "0.1.2"
 edition = "2021"
 
 [dependencies]
 byteorder = "1.5.0"
 itertools = "0.13.0"
-thiserror = "1.0.64"
+thiserror = "2.0.7"
 umc_utils = { path = "../utils" }

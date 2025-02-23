@@ -1,6 +1,6 @@
 #!/bin/bash
 
-if [[ -z "${DRONE_TAG}" ]]; then
+if [[ ! "$GITHUB_REF" =~ ^refs/tags/ ]]; then
     echo "skip package publish, pack only."
     pnpm pack
     exit 0

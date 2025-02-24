@@ -535,7 +535,7 @@ checksum = "42ff0bf0c66b8238c6f3b578df37d0b7848e55df8577b3f74f92a69acceeb825"
 
 [[package]]
 name = "um_audio"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "byteorder",
  "thiserror",
@@ -543,7 +543,7 @@ dependencies = [
 
 [[package]]
 name = "um_cli"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "anyhow",
  "clap",
@@ -562,7 +562,7 @@ dependencies = [
 
 [[package]]
 name = "um_wasm"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "anyhow",
  "console_error_panic_hook",
@@ -584,7 +584,7 @@ dependencies = [
 
 [[package]]
 name = "umc_joox"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "aes",
  "byteorder",
@@ -599,7 +599,7 @@ dependencies = [
 
 [[package]]
 name = "umc_kgm"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "aes",
  "block-padding",
@@ -612,7 +612,7 @@ dependencies = [
 
 [[package]]
 name = "umc_kuwo"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "anyhow",
  "byteorder",
@@ -624,7 +624,7 @@ dependencies = [
 
 [[package]]
 name = "umc_mg3d"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "hex",
  "thiserror",
@@ -633,7 +633,7 @@ dependencies = [
 
 [[package]]
 name = "umc_ncm"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "aes",
  "byteorder",
@@ -648,7 +648,7 @@ dependencies = [
 
 [[package]]
 name = "umc_qmc"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "anyhow",
  "byteorder",
@@ -661,7 +661,7 @@ dependencies = [
 
 [[package]]
 name = "umc_qrc"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "byteorder",
  "hex",
@@ -673,7 +673,7 @@ dependencies = [
 
 [[package]]
 name = "umc_qtfm"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "aes",
  "byteorder",
@@ -684,7 +684,7 @@ dependencies = [
 
 [[package]]
 name = "umc_utils"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "base64",
  "itertools",
@@ -693,7 +693,7 @@ dependencies = [
 
 [[package]]
 name = "umc_xiami"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "thiserror",
 ]

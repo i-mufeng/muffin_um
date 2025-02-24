@@ -11,5 +11,3 @@ hmac = "0.12.1"
 pbkdf2 = "0.12.2"
 sha1 = "0.10.5"
 thiserror = "2.0.7"
-umc_qmc = { path = "../qmc" }
-umc_utils = { path = "../utils" }

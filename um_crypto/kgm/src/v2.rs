@@ -21,8 +21,8 @@ impl DecipherV2 {
 
 #[test]
 fn test_v2_init() -> Result<(), KugouError> {
-    let hdr_v2 = Header::from_buffer(include_bytes!("__fixtures__/kgm_v2_hdr.bin"))?;
-    DecipherV2::new(&hdr_v2, b"1234")?;
+    let hdr = Header::from_buffer(include_bytes!("__fixtures__/kgm_v2_hdr.bin"))?;
+    DecipherV2::new(&hdr, b"1234")?;
 
     Ok(())
 }

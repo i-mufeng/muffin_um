@@ -29,7 +29,7 @@ fn next_page_iv(seed: u32) -> u32 {
 fn derive_page_aes_key(seed: u32) -> [u8; 0x10] {
     let mut master_key = DEFAULT_MASTER_KEY;
     LE::write_u32(&mut master_key[0x10..0x14], seed);
-    md5(&mut master_key)
+    md5(master_key)
 }
 
 fn derive_page_aes_iv(seed: u32) -> [u8; 0x10] {

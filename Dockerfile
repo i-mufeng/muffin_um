@@ -1,4 +1,4 @@
-FROM rust:1.81-bookworm
+FROM rust:1.85-bookworm
 
 RUN curl https://rustwasm.github.io/wasm-pack/installer/init.sh -sSf | sh
 

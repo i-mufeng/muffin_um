@@ -1,4 +1,4 @@
-use umc_kgm::{header::Header, Decipher};
+use umc_kgm::{decrypt_db, header::Header, Decipher};
 use wasm_bindgen::prelude::wasm_bindgen;
 use wasm_bindgen::JsError;
 
@@ -56,5 +56,11 @@ impl JsKuGou {
     /// Decrypt a buffer.
     pub fn decrypt(&self, buffer: &mut [u8], offset: usize) {
         self.0.decrypt(buffer, offset)
+    }
+
+    /// Decrypt Kugou PC client db.
+    #[wasm_bindgen(js_name=decryptDatabase)]
+    pub fn decrypt_db(database: &mut [u8]) -> Result<(), JsError> {
+        decrypt_db(database).map_err(JsError::from)
     }
 }

@@ -1,4 +1,5 @@
 use crate::header::Header;
+use crate::slot_keys::get_slot_key;
 use crate::KugouError;
 
 pub struct DecipherV3 {
@@ -17,8 +18,8 @@ impl DecipherV3 {
         result
     }
 
-    pub fn new(header: &Header, slot_key: &[u8]) -> Result<Self, KugouError> {
-        let slot_key = Self::hash_key(slot_key);
+    pub fn new(header: &Header) -> Result<Self, KugouError> {
+        let slot_key = Self::hash_key(get_slot_key(header)?);
 
         let mut file_key = [0x6b; 17];
         file_key[..16].copy_from_slice(&Self::hash_key(header.file_key));

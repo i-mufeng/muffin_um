@@ -1,4 +1,5 @@
 use crate::header::Header;
+use crate::slot_keys::get_slot_key;
 use crate::KugouError;
 
 pub struct DecipherV2 {
@@ -6,9 +7,9 @@ pub struct DecipherV2 {
 }
 
 impl DecipherV2 {
-    pub fn new(_header: &Header, slot_key: &[u8]) -> Result<Self, KugouError> {
+    pub fn new(header: &Header) -> Result<Self, KugouError> {
         let mut key = [0u8; 4];
-        key.copy_from_slice(slot_key);
+        key.copy_from_slice(get_slot_key(&header)?);
         Ok(Self { key })
     }
 
@@ -22,7 +23,7 @@ impl DecipherV2 {
 #[test]
 fn test_v2_init() -> Result<(), KugouError> {
     let hdr = Header::from_buffer(include_bytes!("__fixtures__/kgm_v2_hdr.bin"))?;
-    DecipherV2::new(&hdr, b"1234")?;
+    DecipherV2::new(&hdr)?;
 
     Ok(())
 }

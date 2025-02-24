@@ -1,5 +1,6 @@
 pub mod header;
 mod pc_db_decrypt;
+mod slot_keys;
 pub mod v2;
 pub mod v3;
 mod v5;
@@ -68,15 +69,9 @@ impl Decipher {
     }
 
     pub fn new_v5(header: &Header, ekey: Option<String>) -> Result<Self, KugouError> {
-        let slot_key: &[u8] = match header.key_slot {
-            1 => b"l,/'",
-            -1 => b"", // unused, kgm v5 (kgg)
-            slot => Err(KugouError::UnsupportedKeySlot(slot))?,
-        };
-
         let decipher = match header.crypto_version {
-            2 => Decipher::V2(DecipherV2::new(header, slot_key)?),
-            3 => Decipher::V3(DecipherV3::new(header, slot_key)?),
+            2 => Decipher::V2(DecipherV2::new(header)?),
+            3 => Decipher::V3(DecipherV3::new(header)?),
             5 => match ekey {
                 Some(ekey) => Decipher::V5(DecipherV5::new(&ekey)?),
                 _ => Err(KugouError::V5EKeyRequired)?,

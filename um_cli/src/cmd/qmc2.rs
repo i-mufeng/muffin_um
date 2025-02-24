@@ -1,9 +1,10 @@
+use crate::buffered_decrypt::buffered_decrypt;
 use crate::Cli;
 use anyhow::{bail, Result};
 use clap::Args;
 use std::fs;
 use std::fs::File;
-use std::io::{BufReader, BufWriter, Read, Seek, SeekFrom, Write};
+use std::io::{BufReader, Read, Seek, SeekFrom};
 use std::path::PathBuf;
 use umc_qmc::{footer, QMCv2Cipher};
 use umc_utils::base64;
@@ -97,22 +98,19 @@ impl ArgsQMCv2 {
 
         let mut file_output = match &self.output {
             None => bail!("--output is required"),
-            Some(output) => BufWriter::new(File::create(output)?),
+            Some(output) => File::create(output)?,
         };
 
-        let mut buffer = vec![0u8; cli.buffer_size];
         let reader = BufReader::with_capacity(cli.buffer_size, file_input);
         let mut reader = reader.take(input_size - footer_len as u64);
-        let mut offset = 0usize;
-        while let Ok(n) = reader.read(&mut buffer) {
-            if n == 0 {
-                break;
-            }
-
-            cipher.decrypt(&mut buffer[..n], offset);
-            file_output.write_all(&buffer[..n])?;
-            offset += n;
-        }
+        buffered_decrypt(
+            &mut reader,
+            &mut file_output,
+            cli.buffer_size,
+            |buffer, offset| {
+                cipher.decrypt(buffer, offset);
+            },
+        )?;
 
         Ok(0)
     }

@@ -4,6 +4,7 @@ use clap::Parser;
 use std::process::exit;
 use std::time::Instant;
 
+mod buffered_decrypt;
 mod cmd;
 
 /// um_cli (rust ver.)

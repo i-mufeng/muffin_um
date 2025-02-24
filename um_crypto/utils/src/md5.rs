@@ -1,5 +1,6 @@
 use md5::{Digest, Md5};
 
+/// Calculate the MD5 hash (non-modified) of a buffer.
 pub fn md5<T: AsRef<[u8]>>(buffer: T) -> [u8; 16] {
     Md5::digest(buffer).into()
 }

@@ -1,7 +1,8 @@
+use crate::buffered_decrypt::buffered_decrypt;
 use crate::Cli;
 use clap::Args;
 use std::fs::File;
-use std::io::{Read, Seek, SeekFrom, Write};
+use std::io::{Seek, SeekFrom, Write};
 use std::path::PathBuf;
 use umc_ncm::header::NCMFile;
 
@@ -71,18 +72,14 @@ impl ArgsNCM {
             file_input.seek(SeekFrom::Start(ncm.audio_data_offset as u64))?;
             let mut file_output = File::create(output_path)?;
 
-            let mut offset = 0usize;
-            let mut buffer = vec![0u8; cli.buffer_size].into_boxed_slice();
-
-            while let Ok(n) = file_input.read(&mut buffer) {
-                if n == 0 {
-                    break;
-                }
-
-                ncm.decrypt(&mut buffer[..n], offset);
-                file_output.write_all(&buffer[..n])?;
-                offset += n;
-            }
+            buffered_decrypt(
+                &mut file_input,
+                &mut file_output,
+                cli.buffer_size,
+                |buffer, offset| {
+                    ncm.decrypt(buffer, offset);
+                },
+            )?;
         }
 
         Ok(0)

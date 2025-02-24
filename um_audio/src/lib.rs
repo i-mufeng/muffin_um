@@ -47,7 +47,7 @@ impl AudioType {
             AudioType::DFF => "dff",
             AudioType::WAV => "wav",
             AudioType::APE => "ape",
-            AudioType::MKV => "ape",
+            AudioType::MKV => "mka",
 
             _ => "bin",
         }

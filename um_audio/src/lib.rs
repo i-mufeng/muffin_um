@@ -103,4 +103,12 @@ mod tests {
         let result = detect_audio_type(mp3_data).expect("failed to parse mp3");
         assert_eq!(result, AudioType::MP3);
     }
+
+    #[test]
+    fn test_mp3_invalid_data() {
+        let mut mp3_data = [0; 4096];
+        mp3_data[0..4].copy_from_slice(&[0xff; 4]);
+        let result = detect_audio_type(&mp3_data).expect("failed to parse mp3");
+        assert_eq!(result, AudioType::Unknown);
+    }
 }

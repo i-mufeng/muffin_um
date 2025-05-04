@@ -584,7 +584,6 @@ dependencies = [
 name = "umc_kuwo"
 version = "0.1.9"
 dependencies = [
- "anyhow",
  "byteorder",
  "itertools 0.13.0",
  "thiserror",

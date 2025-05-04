@@ -14,6 +14,8 @@ lib_um_crypto_rust
 
 ## 构建说明
 
+利用 Docker 构建（推荐）：
+
 ```
 bash build.sh
 ```

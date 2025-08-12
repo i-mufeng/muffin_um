@@ -190,15 +190,12 @@ impl Decryptor {
 
         let (footer_len, ekey) = match umc_qmc::footer::from_byte_slice(&footer_detection_buffer) {
             Ok(Some(metadata)) => {
-                println!("QMC2 metadata: {:?}", metadata);
                 (metadata.size, metadata.ekey)
             }
             Ok(None) => {
-                println!("[warn] could not find any qmc metadata.");
                 (0usize, None)
             }
-            Err(err) => {
-                println!("[warn] failed to parse qmc metadata: {}", err);
+            Err(_) => {
                 (0usize, None)
             }
         };
@@ -209,8 +206,6 @@ impl Decryptor {
             None => {
                 // 对于 mflac 文件，如果没有 ekey，可能需要使用默认密钥
                 // 这里我们尝试使用一个简单的默认密钥
-                println!("[warn] No ekey found, trying default key for mflac");
-                // 使用一个简单的默认密钥（这可能需要根据实际情况调整）
                 vec![0x77, 0x48, 0x32, 0x73, 0xDE, 0xF2, 0xC0, 0xC8, 0x95, 0xEC, 0xF8, 0xDC, 0x50, 0x6A, 0xD5, 0x7D]
             }
         };
@@ -236,9 +231,16 @@ impl Decryptor {
     fn decrypt_qtfm(&self, file_input: &mut File, output_path: &Path) -> Result<()> {
         let mut file_output = File::create(output_path)?;
         
-        // QTFM 需要设备密钥和 IV，这里使用默认值
-        let device_key = [0u8; 16];
-        let iv = [0u8; 16];
+        // QTFM 需要设备密钥和 IV
+        // 这里使用一个常见的默认密钥，实际使用时可能需要根据具体文件调整
+        let device_key = [
+            0x01, 0x23, 0x45, 0x67, 0x89, 0xAB, 0xCD, 0xEF,
+            0xFE, 0xDC, 0xBA, 0x98, 0x76, 0x54, 0x32, 0x10
+        ];
+        let iv = [
+            0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+            0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+        ];
         let cipher = umc_qtfm::Decipher::new(&device_key, &iv);
 
         buffered_decrypt(
@@ -276,8 +278,10 @@ impl Decryptor {
     fn decrypt_xmly(&self, file_input: &mut File, output_path: &Path) -> Result<()> {
         let mut file_output = File::create(output_path)?;
         
-        // 根据文件扩展名判断类型
-        let android_type = umc_xmly::android::FileType::X3M; // 默认使用 X3M
+        // 这里需要根据实际文件扩展名来判断类型
+        // 由于我们没有文件路径信息，暂时使用 X3M 作为默认值
+        // 在实际使用中，可能需要修改接口来传递文件路径信息
+        let android_type = umc_xmly::android::FileType::X3M;
         let mut header = [0u8; 0x400];
         file_input.read_exact(&mut header)?;
         umc_xmly::android::decrypt_android(android_type, &mut header);

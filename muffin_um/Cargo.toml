@@ -1,0 +1,23 @@
+[package]
+name = "muffin_um"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+anyhow = "1.0.86"
+clap = { version = "4.5.17", features = ["derive"] }
+hex = "0.4.3"
+indicatif = "0.17.8"
+log = "0.4.20"
+env_logger = "0.11.2"
+walkdir = "2.4.0"
+umc_joox = { path = "../um_crypto/joox" }
+umc_kgm = { path = "../um_crypto/kgm" }
+umc_mg3d = { path = "../um_crypto/mg3d" }
+umc_ncm = { path = "../um_crypto/ncm" }
+umc_qmc = { path = "../um_crypto/qmc" }
+umc_qtfm = { path = "../um_crypto/qtfm" }
+umc_xiami = { path = "../um_crypto/xiami" }
+umc_xmly = { path = "../um_crypto/xmly" }
+umc_utils = { path = "../um_crypto/utils" }
+um_audio = { path = "../um_audio" }

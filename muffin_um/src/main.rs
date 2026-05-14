@@ -47,7 +47,9 @@ pub struct Cli {
 
 fn main() {
     // 初始化日志
-    env_logger::init();
+    env_logger::Builder::from_default_env()
+        .filter_level(log::LevelFilter::Info) // 默认 INFO 以上
+        .init();
 
     let cli = Cli::parse();
     let start = Instant::now();

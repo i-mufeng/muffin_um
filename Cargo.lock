@@ -483,7 +483,6 @@ dependencies = [
  "anyhow",
  "clap",
  "env_logger",
- "hex",
  "indicatif",
  "log",
  "um_audio",
@@ -493,11 +492,14 @@ dependencies = [
  "umc_ncm",
  "umc_qmc",
  "umc_qtfm",
- "umc_utils",
  "umc_xiami",
  "umc_xmly",
  "walkdir",
 ]
+
+[[package]]
+name = "muffin_unlock_music"
+version = "0.1.0"
 
 [[package]]
 name = "number_prefix"

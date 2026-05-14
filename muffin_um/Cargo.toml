@@ -6,9 +6,8 @@ edition = "2021"
 [dependencies]
 anyhow = "1.0.86"
 clap = { version = "4.5.17", features = ["derive"] }
-hex = "0.4.3"
 indicatif = "0.17.8"
-log = "0.4.20"
+log = { version = "0.4.20", features = ["max_level_trace", "release_max_level_trace"] }
 env_logger = "0.11.2"
 walkdir = "2.4.0"
 umc_joox = { path = "../um_crypto/joox" }
@@ -19,5 +18,4 @@ umc_qmc = { path = "../um_crypto/qmc" }
 umc_qtfm = { path = "../um_crypto/qtfm" }
 umc_xiami = { path = "../um_crypto/xiami" }
 umc_xmly = { path = "../um_crypto/xmly" }
-umc_utils = { path = "../um_crypto/utils" }
 um_audio = { path = "../um_audio" }

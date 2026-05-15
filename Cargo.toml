@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["um_audio", "um_crypto/*", "um_wasm", "um_cli", "muffin_um", "muffin_unlock_music"]
+members = ["um_audio", "um_crypto/*", "um_wasm", "um_cli", "muffin_um"]
 
 [profile.release.package.um_wasm]
 # Tell `rustc` to optimize for small code size.

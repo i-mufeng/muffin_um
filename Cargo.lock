@@ -481,6 +481,7 @@ name = "muffin_um"
 version = "0.1.0"
 dependencies = [
  "anyhow",
+ "base64",
  "clap",
  "env_logger",
  "indicatif",
@@ -496,10 +497,6 @@ dependencies = [
  "umc_xmly",
  "walkdir",
 ]
-
-[[package]]
-name = "muffin_unlock_music"
-version = "0.1.0"
 
 [[package]]
 name = "number_prefix"
